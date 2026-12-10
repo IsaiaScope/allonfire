@@ -137,7 +137,7 @@ total_size=0
 log() { echo "[$(date -u +%H:%M:%S)] $*" >&2; }
 
 find_container() {
-  docker ps --format '{{.Names}}' | grep -m1 "$1" || true
+  grep -m1 "$1" < <(docker ps --format '{{.Names}}') || true
 }
 
 encrypt_file() {
