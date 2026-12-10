@@ -202,6 +202,12 @@ export const IMAGE = {
      * quality: AVIF 64 looks like JPEG 80, at roughly a third of WebP 90's size.
      */
     QUALITY: 64,
+    /**
+     * What the encoder optimizes for, which `QUALITY` above was chosen under.
+     * Left unset, sharp 0.35 uses `auto`, which stores the same photo anywhere
+     * from a quarter smaller to half as large again.
+     */
+    TUNE: "ssim",
   },
   /**
    * What a picture may come in as, for a file input's `accept`: every format

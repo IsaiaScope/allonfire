@@ -127,7 +127,7 @@ export async function encodeAvif(
   try {
     return await image
       .resize(resize)
-      .avif({ quality })
+      .avif({ quality, tune: IMAGE.FORMAT.TUNE })
       .toBuffer({ resolveWithObject: true });
   } catch (error) {
     throw new UnsupportedImageError("Image failed to decode", {

@@ -217,7 +217,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitest/browser-playwright": "^4.1.11",
-    "next": "^16.3.6",
+    "next": "^16.5.1",
     "next-intl": "^4.14.7",
     "nuqs": "^2.10.1",
     "playwright": "^1.63.0",

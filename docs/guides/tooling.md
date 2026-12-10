@@ -10,15 +10,16 @@ Always use Context7 MCP tools when generating code involving:
 - Resolve library ID first, then query docs
 
 For Next.js, read the docs that ship with the installed version first:
-`packages/core/node_modules/next/dist/docs/` (`01-app`, `02-pages`,
-`03-architecture`, `index.md`). They match the exact `next` in the lockfile,
+`packages/core/node_modules/next/dist/docs/` (`app`, `pages`,
+`architecture`, `messages`, `index.md`). They match the exact `next` in the lockfile,
 so they never describe an option this version lacks. Use Context7 when they
 do not cover the question.
 
 Before implementing anything in Next.js, React or shadcn, check the Framework
 skills (below) for a guide that covers it and follow it: `shadcn` for
 components, `vercel-react-best-practices` and `vercel-composition-patterns` for
-React, the `next-*` skills for caching, prefetching and the dev loop.
+React, the `next-*` skills for caching, prefetching, the dev loop, bundle size
+and slowness.
 
 ## Any coding agent
 
@@ -36,10 +37,18 @@ repo has no per-project MCP file for Hermes: `hermes mcp add` writes to
 
 ## Framework skills
 
-Pinned in `skills-lock.json`, restored with `npx skills experimental_install`:
+Pinned in `skills-lock.json`, restored with `npx skills@1.7.6 experimental_install` (a later CLI rewrites the lock as version 2 and empties the other skills' hashes):
 
 - Vercel: `vercel-react-best-practices`, `vercel-composition-patterns`, `web-design-guidelines`, `vercel-react-view-transitions`, `writing-guidelines`.
-- Next.js: `next-dev-loop`, `next-cache-components-adoption`, `next-cache-components-optimizer`, `next-partial-prefetching-adoption`, `next-partial-prefetching-optimizer`.
+- Next.js: `next-dev-loop`, `next-cache-components-adoption`, `next-cache-components-optimizer`, `next-partial-prefetching-adoption`, `next-partial-prefetching-optimizer`, `next-bundle-optimizer`, `next-performance`. Taken from the tag of the installed `next`, so a `next` bump re-takes them:
+
+  ```bash
+  npx --yes skills@1.7.6 add 'vercel/next.js#v<next version>' -a claude-code -y \
+    -s next-dev-loop next-cache-components-adoption next-cache-components-optimizer \
+    next-partial-prefetching-adoption next-partial-prefetching-optimizer \
+    next-bundle-optimizer next-performance
+  ```
+
 - shadcn: `shadcn`, `migrate-radix-to-base`.
 - impeccable: installed with `npx impeccable install --providers=claude --scope=project`, not in `skills-lock.json`; its engine binary is gitignored and downloaded on first run. Reach it only through `/aof-design`.
 - Repo's own: `aof-design` (every page, ADR 0011 and 0014) and `aof-documentation` (READMEs, docs, screenshots).
