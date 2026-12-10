@@ -248,6 +248,8 @@ buggy on iOS 26.1 and later (WebKit bugs 301994, 305546).
   - `display: "browser"`, `lang: "en"`, `dir: "ltr"`.
   - `theme_color` and `background_color` from the light `--background`.
   - The icons above.
+  - (Changed 2026-12-10: `theme_color` is now the dark ground and
+    `color_scheme_dark` is in, see `docs/guides/next-apps.md`.)
   - Add `color_scheme_dark` (dark theme and background colors) only if Next's
     `MetadataRoute.Manifest` type accepts it. It is in the W3C spec since
     April 2026 but not shipped in any browser yet.
