@@ -6,6 +6,7 @@ import { IMAGE_FIXTURE } from "../../fixtures/constants/files";
 import { readFixtureImage } from "../../fixtures/utils/read-fixture-image";
 import { pngHeader } from "../../tests/png-header";
 import {
+  encodeAvif,
   ImageTooLargeError,
   prepareImage,
   UnsupportedImageError,
@@ -40,6 +41,22 @@ describe("prepareImage", () => {
   it("never enlarges a small image", async () => {
     const image = await prepareImage(await jpeg(800, 600));
     expect([image.width, image.height]).toEqual([800, 600]);
+  });
+
+  // sharp 0.35 changed its own default tuning (`auto`), which stores the same
+  // photo up to half as large again (or a quarter smaller).
+  it("encodes with the SSIM tuning, not sharp's own default", async () => {
+    const source = readFixtureImage(IMAGE_FIXTURE.FILE.PHOTO_WEBP);
+    const resize = { width: 480 };
+    const { data } = await encodeAvif(sharp(source), {
+      quality: IMAGE.FORMAT.QUALITY,
+      resize,
+    });
+    const tuned = await sharp(source)
+      .resize(resize)
+      .avif({ quality: IMAGE.FORMAT.QUALITY, tune: "ssim" })
+      .toBuffer();
+    expect(data.equals(tuned)).toBe(true);
   });
 
   it("writes AVIF without EXIF", async () => {
