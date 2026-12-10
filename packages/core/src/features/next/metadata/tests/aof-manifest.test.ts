@@ -4,8 +4,11 @@ import { aofManifest } from "../utils/aof-manifest";
 
 const manifest = aofManifest({
   description: "What it is",
-  ground: "#fafafa",
   name: "Test App",
+  schemeColors: {
+    dark: { background: "#111111" },
+    light: { background: "#fafafa" },
+  },
 });
 
 describe("aofManifest", () => {
@@ -18,13 +21,22 @@ describe("aofManifest", () => {
     });
   });
 
-  it("is named for the App and coloured with the ground", () => {
+  it("is named for the App, its splash on the light ground", () => {
     expect(manifest).toMatchObject({
       background_color: "#fafafa",
       description: "What it is",
       name: "Test App",
       short_name: "Test App",
-      theme_color: "#fafafa",
+    });
+  });
+
+  it("is themed with the dark ground, for Android's navigation bar", () => {
+    expect(manifest).toMatchObject({
+      color_scheme_dark: {
+        background_color: "#111111",
+        theme_color: "#111111",
+      },
+      theme_color: "#111111",
     });
   });
 

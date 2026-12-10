@@ -5,6 +5,7 @@ TypeScript, React and CSS rules that no linter enforces. Helpers and constants (
 ## What the tools enforce
 
 - Biome (`biome.jsonc`): the Ultracite presets (core, react, next, vitest, type-aware) plus `noFloatingPromises`, `noMisusedPromises`, `useExhaustiveSwitchCases`, `noReExportAll`, `noExcessiveLinesPerFile`, `useMaxParams`, `noImplicitCoercions`; `noProcessEnv` is off only in the files its override lists (environment files, tests, e2e).
+- Run both with `pnpm static:fix` (writes) and `pnpm static:lint` (checks): the repo's pinned versions, never `pnpm dlx ultracite`.
 - oxlint (`.oxlintrc.json`): only `typescript/no-deprecated`, type-aware; ignores generated shadcn code.
 - TypeScript (`packages/config/typescript/base.json`): `strict` plus the options below, each catching what the others do not.
 
@@ -23,6 +24,9 @@ TypeScript, React and CSS rules that no linter enforces. Helpers and constants (
 
 ## TypeScript
 
+- Names say what a value means. A number with a meaning is a named constant (`conventions.md`, Constants).
+- Return early instead of nesting, and give a complex condition a boolean with a name.
+- A thrown `Error` says what failed; a `catch` handles or reports, never only rethrows (`conventions.md`, Fallbacks).
 - Name files kebab-case; a type-only test ends in `.test-d.ts`. Example: `packages/core/src/shared/utils/json.ts`.
 - Narrow instead of casting, in this order: a type guard, `schema.parse()` for anything from outside (JSON, responses, Redis, env), `as const satisfies Record<K, V>` for lookup tables, `as const` for template literals, a generic that keeps a literal input literal. Example: `apps/api/src/shared/constants/error.ts`.
 - Wrap an untyped standard API in a generic core helper so types flow through: `unknown` by default, `NoInfer` so an annotation never sets `T` silently, overloads rather than casts. Example: `packages/core/src/shared/utils/json.ts`.
@@ -30,6 +34,7 @@ TypeScript, React and CSS rules that no linter enforces. Helpers and constants (
 
 ## React
 
+- Use semantic elements (`button`, `nav`) before a `div` with a role; headings go down one level at a time, and `alt` text says what the picture shows.
 - A component that wraps another takes the wrapped component's props (`ComponentProps<typeof X>`, minus what it sets itself) plus only the few it adds, and spreads the rest (`{...props}`); it never lists `children`, `className`, `disabled` and the like one by one, so its props stay few. Example: `packages/ui/src/features/auth/components/aof-gate-submit.tsx`.
 - Motion is CSS, behind `motion-safe:` where it is not essential; no animation library is installed, and an animation is never coordinated with `setTimeout`. Example: `apps/back-office/src/features/navigation/components/section-loading.tsx`.
 - Every `<img>` or `<Image>` gets `width` and `height`, or `fill` inside a sized box, so nothing shifts as it loads. Example: `packages/ui/src/shared/components/aof-image.tsx`.

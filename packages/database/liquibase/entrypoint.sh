@@ -66,7 +66,7 @@ deploy() {
   # ponytail: a same-version deploy with new changesets gets a timestamp
   # suffix; a release bump per production deploy keeps tags plain.
   # tag-exists prints its answer on stderr.
-  if ! liquibase tag-exists --tag="$tag" 2>&1 | grep -q "does NOT exist"; then
+  if ! grep -q "does NOT exist" <<<"$(liquibase tag-exists --tag="$tag" 2>&1)"; then
     tag="${tag}-$(date -u +%Y%m%dT%H%M%SZ)"
   fi
   liquibase tag --tag="$tag"
