@@ -13,8 +13,7 @@ Complete inventory of every documentation target in the AllOnFire monorepo.
 | File | Priority | Content Requirements |
 |------|----------|---------------------|
 | `README.md` | P0 | Badges, what it is, the apps, packages, structure, run it locally, doc links. Written for a person (`SKILL.md`) |
-| `CLAUDE.md` | — | EXISTS. Laura app structure, routes, features, import rules, deployment. Keep current. |
-| `.claude/CLAUDE.md` | — | EXISTS. Ultracite/Biome code standards. Stable. |
+| `AGENTS.md` | — | EXISTS. Agent guide for every coding agent; `CLAUDE.md` only imports it. Rules: `docs/guides/tooling.md`. |
 
 ## Docs Directory
 

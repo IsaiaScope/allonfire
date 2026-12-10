@@ -20,6 +20,8 @@ pnpm + Turbo monorepo. Apps: `apps/api` (Hono, 3300), `apps/back-office`
 
 - Before touching an area, read its guide below. The guides hold the full
   rules; this file holds only what every edit needs.
+- A `/name` skill named here or in a guide: without skill support, read
+  `.claude/skills/<name>/SKILL.md` and follow it.
 - Next.js: read `packages/core/node_modules/next/dist/docs/` first (it matches
   the installed `next`), then Context7; check the Framework skills
   (`docs/guides/tooling.md`).

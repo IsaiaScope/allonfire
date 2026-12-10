@@ -20,6 +20,20 @@ skills (below) for a guide that covers it and follow it: `shadcn` for
 components, `vercel-react-best-practices` and `vercel-composition-patterns` for
 React, the `next-*` skills for caching, prefetching and the dev loop.
 
+## Any coding agent
+
+Shared instructions go in an `AGENTS.md`; each `CLAUDE.md` beside one is only
+`@AGENTS.md`. Skills live in `.claude/skills/`; `.agents/skills` is a symlink
+to it, where Codex and other agents look. Only Claude Code reads
+`.claude/settings.json` (the impeccable hooks) and `.claude/agents/`.
+
+Hermes loads the repo skills only after `hermes skills trust`, run once from the
+repo. Trust is personal and stays after a pull, so a changed skill can load too;
+Hermes hides one its scan rates `dangerous`, but a scan can miss things. The
+repo has no per-project MCP file for Hermes: `hermes mcp add` writes to
+`~/.hermes/config.yaml`, which serves every project. A `.hermes.md`,
+`HERMES.md` or `AGENTS.override.md` would replace `AGENTS.md` for Hermes.
+
 ## Framework skills
 
 Pinned in `skills-lock.json`, restored with `npx skills experimental_install`:
@@ -30,7 +44,7 @@ Pinned in `skills-lock.json`, restored with `npx skills experimental_install`:
 - impeccable: installed with `npx impeccable install --providers=claude --scope=project`, not in `skills-lock.json`; its engine binary is gitignored and downloaded on first run. Reach it only through `/aof-design`.
 - Repo's own: `aof-design` (every page, ADR 0011 and 0014) and `aof-documentation` (READMEs, docs, screenshots).
 
-MCP servers in `.mcp.json`: `shadcn` (browse and add registry components) and `next-devtools` (errors, routes and logs from a running `next dev`).
+MCP servers: `shadcn` (browse and add registry components) and `next-devtools` (errors, routes and logs from a running `next dev`). Listed in `.mcp.json`, in `.codex/config.toml` (Codex) and in `opencode.json` (OpenCode, V2 layout): change all three together. A model, a provider or a key goes in a person's own agent config, never in these files.
 
 ## exFAT volume
 
