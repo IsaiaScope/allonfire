@@ -12,7 +12,7 @@
 
 # Pinned by digest: a tag can be re-pushed, a digest cannot. Bump tag and
 # digest together (Dependabot opens the PR).
-FROM liquibase/liquibase:5.0.4@sha256:060f96efff4811ccf03957ff3160f21ea04139b89940640f8ad54a065cdc6906
+FROM liquibase/liquibase:5.0.5@sha256:215960c6d9530618ebd13d89fdd350df624b99c6f553d91a8ca4656baea2df1f
 
 LABEL org.opencontainers.image.title="allonfire-db-migrate" \
       org.opencontainers.image.description="Applies the allonfire Liquibase changelog and tags the release" \
